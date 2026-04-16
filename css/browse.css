@@ -1,0 +1,407 @@
+/* --- BROWSE HOTELS PAGE STYLES --- */
+
+/* Main Layout */
+.browse-layout {
+    display: flex;
+    gap: 30px;
+    padding: 40px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: flex-start; /* Prevents sidebar from stretching full height */
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 300px;
+    flex-shrink: 0;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.filter-section {
+    margin-bottom: 30px;
+}
+
+/* Search Box exactly like screenshot */
+.search-input-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: #f3f4f6; /* Light grayish-blue */
+    border-radius: 30px;
+    padding: 12px 20px;
+}
+
+.search-input-wrapper i {
+    color: #4b5563;
+    font-size: 18px;
+    margin-right: 12px;
+}
+
+.search-input-wrapper input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 16px;
+    color: #374151;
+    width: 100%;
+}
+
+/* Budget Filter Styling */
+.filter-title {
+    font-size: 16px;
+    color: #1f2937;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+/* Custom Double Slider CSS */
+.range-slider {
+    position: relative;
+    width: 100%;
+    height: 5px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.slider-track {
+    width: 100%;
+    height: 4px;
+    position: absolute;
+    margin: auto;
+    top: 0;
+    bottom: 0;
+    border-radius: 5px;
+    background-color: #e5e7eb;
+}
+
+.range-slider input[type="range"] {
+    position: absolute;
+    width: 100%;
+    height: 5px;
+    top: -2px;
+    background: none;
+    pointer-events: none; /* CRITICAL: Lets clicks pass through the track */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    outline: none;
+    z-index: 2;
+}
+
+/* Slider Thumbs (The circles) */
+.range-slider input[type="range"]::-webkit-slider-thumb {
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #3b82f6; 
+    pointer-events: auto; /* CRITICAL: Re-enables clicks only on the circles */
+    -webkit-appearance: none;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.range-slider input[type="range"]::-moz-range-thumb {
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #3b82f6;
+    pointer-events: auto; /* CRITICAL: Re-enables clicks only on the circles */
+    -moz-appearance: none;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Min/Max Input Boxes */
+.price-input-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.price-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.price-field label {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #000;
+}
+
+.price-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #000;
+    padding: 8px 10px;
+    width: 110px;
+}
+
+.price-box .currency {
+    font-size: 14px;
+    margin-right: 5px;
+    color: #333;
+}
+
+.price-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+    text-align: right;
+    font-family: inherit;
+}
+
+/* Hide the up/down arrows in number inputs */
+.price-box input::-webkit-outer-spin-button,
+.price-box input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.price-separator {
+    color: #6b7280;
+    font-weight: bold;
+    letter-spacing: 2px;
+    padding-top: 15px; /* Aligns with the inputs, not the labels */
+}
+
+/* Main Content Area */
+.main-content {
+    flex: 1;
+    min-width: 0; /* CRITICAL FIX: Stops the grid from forcing the screen wider */
+    width: 100%;
+}
+
+.content-header h2 {
+    font-size: 32px;
+    color: #0B2545;
+    margin-bottom: 5px;
+}
+
+.content-header p {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+/* --- CUSTOM CHECKBOX FILTERS --- */
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px; /* Space between each checkbox */
+}
+
+/* The container for the whole row */
+.custom-checkbox {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 32px; /* Leaves room for our custom box */
+    cursor: pointer;
+    font-size: 15px;
+    color: #4b5563; /* Slate text */
+    transition: color 0.2s ease;
+    user-select: none; /* Prevents accidental text highlighting */
+}
+
+/* Hover effect on the text */
+.custom-checkbox:hover {
+    color: #0B2545;
+}
+
+/* Hide the default browser checkbox */
+.custom-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+/* Create our custom, empty checkbox square */
+.checkmark {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%); /* Centers it vertically with text */
+    height: 20px;
+    width: 20px;
+    background-color: #f3f4f6; /* Matches the search bar background */
+    border: 1px solid #d1d5db;
+    border-radius: 4px; /* Slightly rounded edges */
+    transition: all 0.2s ease;
+}
+
+/* Darken border when hovering over the row */
+.custom-checkbox:hover input ~ .checkmark {
+    border-color: #9ca3af;
+}
+
+/* What happens when the box is CHECKED */
+.custom-checkbox input:checked ~ .checkmark {
+    background-color: #3b82f6; /* Blue to match the slider */
+    border-color: #3b82f6;
+}
+
+/* Create the checkmark icon (hidden by default) */
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+/* Show the checkmark when checked */
+.custom-checkbox input:checked ~ .checkmark:after {
+    display: block;
+}
+
+/* Draw the actual checkmark shape using CSS borders */
+.custom-checkbox .checkmark:after {
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* --- BROWSE PAGE HEADER & SORTING --- */
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; /* Aligns the text and the dropdown nicely */
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.sort-by {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sort-by label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4A5568;
+}
+
+.sort-by select {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #0B2545;
+    outline: none;
+    cursor: pointer;
+    background-color: white;
+}
+
+/* Make sure the grid overrides any main page constraints for the sidebar layout */
+.main-content .hotel-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* --- PAGINATION --- */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+}
+
+.page-btn {
+    padding: 10px 16px;
+    border: 1px solid #cbd5e1;
+    background-color: white;
+    color: #4A5568;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.page-btn:hover {
+    background-color: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+.page-btn.active {
+    background-color: #159B9B;
+    color: white;
+    border-color: #159B9B;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS FOR BROWSE PAGE
+========================================= */
+
+/* Tablet & Smaller Laptops */
+@media (max-width: 900px) {
+    .browse-layout {
+        flex-direction: column;
+        padding: 30px 5%;
+        align-items: stretch; /* CRITICAL FIX: Forces sidebar and grid to take up the full screen width */
+    }
+    body{
+        padding-right: 10px;
+    }
+    .sidebar {
+        width: 100%;
+        margin-bottom: 30px;
+    }
+    
+    .main-content {
+        width: 100%;
+    }
+}
+
+/* Mobile Phones (iPhone SE, Androids, etc.) */
+@media (max-width: 600px) {
+    
+    /* 1. Force the hotel grid into a single vertical column */
+    .main-content .hotel-grid, 
+    .hotel-grid {
+        grid-template-columns: 1fr !important; 
+        gap: 20px;
+    }
+
+    /* 2. Fix the header so "Explore Properties" and "Sort by" stack instead of pushing out horizontally */
+    .content-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    /* 3. Ensure the sort dropdown doesn't break boundaries */
+    .sort-by select {
+        width: 100%;
+        margin-top: 5px;
+    }
+
+    /* 4. Fix the Budget Min/Max boxes so they don't stretch the sidebar */
+    .price-input-row {
+        gap: 10px;
+    }
+    
+    .price-box {
+        width: 100%;
+        min-width: 0; /* Prevents overflow */
+    }
+    
+    .price-box input {
+        width: 100%;
+    }
+
+    /* 5. Adjust padding to look cleaner on small screens */
+    .browse-layout {
+        padding: 20px 5%;
+    }
+}

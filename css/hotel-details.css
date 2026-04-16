@@ -1,0 +1,475 @@
+/* --- HOTEL DETAILS PAGE STYLES --- */
+
+.hotel-details-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 5%;
+}
+
+/* Header Section */
+.hotel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.title-area h1 {
+    font-size: 32px;
+    color: #0B2545;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.title-area .stars {
+    color: #0B2545; /* Dark stars matching your screenshot */
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #4A5568;
+    margin-top: 5px;
+}
+
+.btn-wishlist {
+    background: transparent;
+    border: 1px solid #cbd5e1;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: #0B2545;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-wishlist:hover {
+    background: #f1f5f9;
+    border-color: #9ca3af;
+}
+
+/* --- IMAGE GALLERY (Asymmetric Grid) --- */
+.image-gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Main image takes 2/3 width, side images take 1/3 */
+    gap: 15px;
+    margin-bottom: 40px;
+    height: 450px; /* Fixed height for the gallery */
+}
+
+.main-image {
+    position: relative;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.main-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.side-images {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: 100%;
+}
+
+.side-images img {
+    width: 100%;
+    height: calc(50% - 7.5px); /* Exactly half the height minus half the gap */
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* The dark button overlay on the main image */
+.btn-gallery {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+}
+
+.btn-gallery:hover {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+/* --- BOTTOM LAYOUT (Content + Sticky Card) --- */
+.details-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Matches the gallery proportions */
+    gap: 40px;
+}
+
+/* Left Content Area */
+.about-section, .amenities-section {
+    margin-bottom: 40px;
+}
+
+.left-content h2 {
+    font-size: 24px;
+    color: #0B2545;
+    margin-bottom: 15px;
+}
+
+.left-content p {
+    color: #4A5568;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* Amenities List */
+.amenities-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns */
+    gap: 15px;
+}
+
+.amenities-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #4A5568;
+    font-size: 15px;
+}
+
+.amenities-list i {
+    color: #159B9B;
+    font-size: 18px;
+    width: 20px;
+    text-align: center;
+}
+
+/* --- RIGHT SIDE: BOOKING CARD --- */
+.right-sidebar {
+    position: relative;
+}
+
+.booking-card {
+    position: sticky;
+    top: 100px; /* Sticks to the top of the screen (under navbar) when scrolling */
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.booking-card h3 {
+    font-size: 18px;
+    color: #0B2545;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.capacity {
+    color: #4A5568;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Perks List */
+.room-perks {
+    list-style: none;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 20px;
+}
+
+.room-perks li {
+    font-size: 14px;
+    color: #159B9B; /* Teal text for perks */
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.room-perks .warning-text {
+    color: #64748b;
+    margin-top: 15px;
+}
+
+/* Pricing Section */
+.price-breakdown .label {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.price-main {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 5px;
+    margin-bottom: 20px;
+}
+
+.price-main h2 {
+    font-size: 32px;
+    color: #000;
+}
+
+.price-main .taxes {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.reviews-section {
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.reviews-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.reviews-header-top h2 {
+    font-size: 26px;
+    color: #0B2545;
+}
+
+/* Reusing the small outline button from your profile page */
+.btn-outline-small {
+    padding: 8px 16px;
+    border: 1px solid #cbd5e1;
+    background: white;
+    color: #0B2545;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-outline-small:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+}
+
+/* Reviews Layout */
+.reviews-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Summary takes 1/3, Reviews take 2/3 */
+    gap: 50px;
+}
+
+/* --- LEFT SIDE: SUMMARY --- */
+.overall-score {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.overall-score h1 {
+    font-size: 56px;
+    color: #0B2545;
+    line-height: 1;
+}
+
+.score-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.score-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #159B9B;
+}
+
+.review-count {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Category Progress Bars */
+.category-ratings {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.category-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cat-label {
+    width: 80px;
+    font-size: 14px;
+    color: #4A5568;
+    font-weight: 500;
+}
+
+.progress-track {
+    flex-grow: 1;
+    height: 8px;
+    background-color: #f1f5f9;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #159B9B;
+    border-radius: 4px;
+}
+
+.cat-score {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0B2545;
+    width: 25px;
+    text-align: right;
+}
+
+/* --- RIGHT SIDE: INDIVIDUAL REVIEWS --- */
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.review-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.reviewer-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.reviewer-info h4 {
+    font-size: 16px;
+    color: #0B2545;
+    margin-bottom: 2px;
+}
+
+.review-date {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.review-stars {
+    color: #f59e0b; /* Golden yellow */
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.review-text {
+    color: #4A5568;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.btn-view-all {
+    background: transparent;
+    color: #159B9B;
+    border: none;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    text-align: left;
+    padding: 10px 0;
+    transition: color 0.2s;
+    width: max-content;
+}
+
+.btn-view-all:hover {
+    color: #0B2545;
+    text-decoration: underline;
+}
+
+/* --- ROOM SELECTION DROPDOWN --- */
+.room-dropdown {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0B2545;
+    background-color: #f8fafc;
+    outline: none;
+    cursor: pointer;
+    margin-top: 8px;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+}
+
+.room-dropdown:focus {
+    border-color: #159B9B;
+    box-shadow: 0 0 0 3px rgba(21, 155, 155, 0.1);
+}
+
+/* Mobile Responsiveness for Reviews */
+@media (max-width: 900px) {
+    .reviews-layout {
+        grid-template-columns: 1fr; /* Stacks summary on top of reviews */
+        gap: 30px;
+    }
+}
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 900px) {
+    .image-gallery {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+    
+    .main-image {
+        height: 300px;
+    }
+
+    .side-images {
+        flex-direction: row;
+        height: 150px;
+    }
+
+    .side-images img {
+        width: 50%;
+        height: 100%;
+    }
+
+    .details-layout {
+        grid-template-columns: 1fr; /* Stacks the content and booking card */
+    }
+
+    .booking-card {
+        position: static; /* Removes sticky behavior on mobile */
+    }
+}

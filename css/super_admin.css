@@ -1,0 +1,205 @@
+.dashboard-wrapper {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 5%;
+}
+.dashboard-header {
+  margin-bottom: 30px;
+}
+.dashboard-header h1 {
+  color: #0b2545;
+  font-size: 32px;
+}
+
+/* Stats Cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+.stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: all 0.3s ease-in-out;
+}
+.stat-card:hover{
+  transform: scale(1.05);
+}
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+.stat-card h3 {
+  font-size: 32px;
+  color: #0b2545;
+  margin: 0;
+  line-height: 1;
+}
+.stat-card p {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 5px 0 0 0;
+}
+
+/* Tabs & Layout */
+.tab-nav {
+  display: flex;
+  gap: 10px;
+  border-bottom: 2px solid #e2e8f0;
+  margin-bottom: 30px;
+}
+.tab-btn {
+  padding: 12px 24px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  font-weight: 700;
+  color: #64748b;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: 0.2s;
+}
+.tab-btn:hover,
+.tab-btn.active {
+  color: #ef4444;
+  border-bottom-color: #ef4444;
+}
+.tab-content {
+  display: none;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+.tab-content.active {
+  display: block;
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 15px;
+}
+.form-group label {
+  display: block;
+  font-weight: 700;
+  color: #0b2545;
+  margin-bottom: 8px;
+}
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+/* Responsive Table Wrapper */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto; /* Allows horizontal scrolling on mobile */
+  margin-top: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px; /* Forces scrolling if screen is too small */
+}
+.admin-table th,
+.admin-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+.admin-table th {
+  background: #f8fafc;
+  color: #4a5568;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+/* Banners */
+.banner-green, .banner-red {
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+.banner-green { background: #dcfce7; color: #16a34a; }
+.banner-red { background: #fee2e2; color: #ef4444; }
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS FOR SUPER ADMIN
+========================================= */
+
+/* Tablets */
+@media (max-width: 900px) {
+  .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Phones */
+@media (max-width: 768px) {
+  .dashboard-wrapper {
+      margin: 20px auto;
+  }
+
+  .stats-grid {
+      grid-template-columns: 1fr;
+  }
+
+  .tab-nav {
+      flex-wrap: wrap; /* Allows tabs to drop to the next line */
+  }
+
+  .tab-btn {
+      flex: 1 1 45%; /* Two tabs per row */
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+  }
+
+  /* CRITICAL: Forces inline flex forms to stack vertically on phones */
+  .responsive-flex-form {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 15px !important;
+  }
+
+  .responsive-flex-form > div {
+      width: 100% !important;
+      flex: none !important;
+  }
+
+  .tab-content {
+      padding: 20px 15px;
+  }
+}
+
+/* Very Small Phones */
+@media (max-width: 480px) {
+  .tab-btn {
+      flex: 1 1 100%; /* One tab per row */
+  }
+  .dashboard-header h1 {
+      font-size: 26px;
+  }
+}

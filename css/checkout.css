@@ -1,0 +1,407 @@
+/* --- CHECKOUT PAGE STYLES --- */
+
+/* Specific Navbar styling for Checkout */
+.checkout-nav {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #4A5568;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: #159B9B;
+}
+
+.secure-badge {
+    color: #16a34a; /* Green for security */
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Layout Container */
+.checkout-container {
+    max-width: 1200px;
+    margin: 40px auto 80px;
+    padding: 0 5%;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr; /* Left side wider than right */
+    gap: 40px;
+    align-items: start; /* Prevents columns from stretching to match heights */
+}
+
+/* Form Sections */
+.checkout-section {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+    border: 1px solid #e2e8f0;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 15px;
+}
+
+.step-number {
+    background: #0B2545;
+    color: white;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.section-header h2 {
+    font-size: 22px;
+    color: #0B2545;
+}
+
+/* Form Inputs */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #4A5568;
+    margin-bottom: 8px;
+}
+
+.input-group input, 
+.input-group textarea {
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #0B2545;
+    outline: none;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+    border-color: #159B9B;
+    box-shadow: 0 0 0 3px rgba(21, 155, 155, 0.1);
+}
+
+/* Payment Methods */
+.payment-methods {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.radio-btn {
+    flex: 1;
+    border: 1px solid #cbd5e1;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: #4A5568;
+    transition: all 0.2s ease;
+}
+
+.radio-btn.active {
+    border-color: #159B9B;
+    background-color: #f0fdfa;
+    color: #159B9B;
+}
+
+.card-details-box {
+    background: #f8fafc;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 25px;
+}
+
+.card-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.card-icon {
+    position: absolute;
+    right: 15px;
+    color: #1a1f36; /* Visa Blue */
+    font-size: 24px;
+}
+
+/* Confirm Button */
+.btn-confirm-pay {
+    width: 100%;
+    background-color: #16a34a; /* Trustworthy Green */
+    color: white;
+    padding: 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-confirm-pay:hover {
+    background-color: #15803d;
+}
+
+.terms-text {
+    text-align: center;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 15px;
+}
+
+.terms-text a {
+    color: #159B9B;
+}
+
+/* --- RIGHT SIDE: BOOKING SUMMARY --- */
+.checkout-sidebar {
+    position: sticky;
+    top: 100px;
+}
+
+.summary-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.summary-card h2 {
+    font-size: 20px;
+    color: #0B2545;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 15px;
+}
+
+.hotel-mini-card {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.hotel-mini-card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.hotel-mini-info h3 {
+    font-size: 16px;
+    color: #0B2545;
+    margin-bottom: 4px;
+}
+
+.hotel-mini-info p {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.hotel-mini-info .rating {
+    font-size: 12px;
+    color: #f59e0b;
+}
+
+/* Dates */
+.booking-dates {
+    display: flex;
+    gap: 15px;
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.date-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.date-box .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 4px;
+}
+
+.date-box .value {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0B2545;
+}
+
+.date-box .time {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Room Summary */
+.room-summary {
+    margin-bottom: 25px;
+}
+
+.room-summary .room-name {
+    font-weight: 700;
+    color: #0B2545;
+    font-size: 15px;
+}
+
+.room-summary .guests {
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+/* Pricing List */
+.price-breakdown-list .price-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #4A5568;
+}
+
+.price-row .strike {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+.price-breakdown-list hr {
+    border: none;
+    border-top: 1px dashed #cbd5e1;
+    margin: 15px 0;
+}
+
+.price-row.total {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0B2545;
+}
+
+/* --- SUCCESS MODAL --- */
+.success-modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(11, 37, 69, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    visibility: hidden;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.success-modal.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+
+.success-modal.show .modal-content {
+    transform: translateY(0);
+}
+
+.success-icon {
+    font-size: 60px;
+    color: #16a34a;
+    margin-bottom: 20px;
+}
+
+.modal-content h2 {
+    color: #0B2545;
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    color: #64748b;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.btn-view-bookings {
+    background: #159B9B;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-view-bookings:hover {
+    background: #117A7A;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+    .checkout-container {
+        grid-template-columns: 1fr;
+        margin-top: 110px; /* <-- ADD THIS: Pushes the layout down below the tall mobile navbar */
+    }
+    
+    .checkout-sidebar {
+        position: static;
+        order: -1; /* Puts the summary ABOVE the form on mobile */
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}

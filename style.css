@@ -1,0 +1,671 @@
+/* Reset basic styles for consistency */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #e3eaee; 
+    padding-top: 70px; /* NEW: Pushes the whole page down so the fixed navbar doesn't cover it */
+}
+
+/* Navbar Container */
+.navbar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    justify-content: space-between; /* Pushes logo left, links right */
+    align-items: center; /* Vertically centers items */
+    padding: 10px 5%; /* Responsive padding */
+    background-color: #f1f2ed;
+    box-shadow: 0 4px 12px #9c9b9b; /* Soft drop shadow */
+    z-index: 20;
+}
+
+/* Logo Styling */
+.logo {
+    display: flex; 
+    align-items: center; 
+    text-decoration: none;
+}
+
+/* NEW: Styles to control the logo image size */
+.logo img {
+    height: 50px; 
+    width: auto;
+    display: block;
+}
+
+/* Navigation Links Container */
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 32px; /* Consistent spacing between links */
+}
+
+/* Standard Links Styling */
+.nav-links li a {
+    text-decoration: none !important; /* Forces the underline to disappear */
+    color: #4A5568 !important; /* Forces the text to be slate gray, not purple */
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    text-transform: capitalize;
+}
+
+.nav-links li a:hover {
+    color: #159B9B !important; 
+}
+
+.nav-links li:hover{
+    transform: scale(1.1) !important ; 
+    transition: all 0.5s ease-in-out !important;
+}
+/* Your new active link highlighting */
+.nav-links li a.active-link {
+    color: #159B9B !important; 
+    font-weight: 700;
+}
+
+/* Login Button Specific Styling */
+.nav-links li .btn-login {
+    background-color: #159B9B; 
+    color: #ffffff !important; /* Forces the text inside the button to stay white */
+    text-decoration: none !important; /* Removes underline from the button text */
+    padding: 10px 24px;
+    border-radius: 6px; 
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* 7. Logout Button Styling */
+.navbar .nav-links a.btn-logout {
+    background-color: #ef4444 !important; /* The bold red color */
+    color: #ffffff !important; 
+    text-decoration: none !important;
+    padding: 10px 24px;
+    border-radius: 6px; 
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+/* Logout Button Hover State */
+.navbar .nav-links a.btn-logout:hover {
+    background-color: #dc2626 !important; /* Slightly darker red when hovered */
+    color: #ffffff !important;
+}
+/* --- HAMBURGER MENU ICON --- */
+.menu-toggle {
+    display: none; /* Hidden by default on big screens */
+    font-size: 28px;
+    color: #159B9B;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+/* Hero Section Background */
+/* Hero Section Background */
+.hero {
+    /* background-image: url('uploads/wp1846068-hotels-wallpapers.jpg'); */
+    background-size: cover;
+    background-position: center;
+    min-height: 80vh;
+    /* Removed the display: flex from here so the overlay can stretch full height */
+}
+
+/* Dark Overlay to make text readable */
+.hero-overlay {
+    width: 100%;
+    min-height: 80vh; /* FIXED: Forces the dark tint to cover the entire background image */
+    padding: 90px 0; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Text and Search Container */
+.hero-content {
+    text-align: center;
+    width: 90%;
+    max-width: 1000px;
+}
+
+.hero-content h1 {
+    color: #ffffff;
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-content p {
+    color: #f4f7f9;
+    font-size: 20px;
+    margin-bottom: 40px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* The Frosted Glass Search Bar */
+.search-bar {
+    display: flex;
+    background: rgba(255, 255, 255, 0.85); /* Semi-transparent white */
+    backdrop-filter: blur(10px); /* Frosted glass effect */
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    align-items: flex-end; /* Aligns inputs and button at the bottom */
+    gap: 15px;
+    text-align: left;
+}
+
+/* Individual Input Sections */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* Makes them share space equally */
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0B2545;
+    margin-bottom: 8px;
+}
+
+.input-group input, 
+.input-group select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #333;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus, 
+.input-group select:focus {
+    border-color: #159B9B; /* Teal focus color */
+}
+
+/* Search Button */
+.btn-search {
+    background-color: #159B9B;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    height: 45px; /* Matches the height of the inputs */
+}
+
+.btn-search:hover {
+    background-color: #117A7A;
+    transform: scale(1.05);
+}
+
+
+/* Featured Hotels Section Container */
+.featured-hotels {
+    padding: 80px 5%;
+    background-color: #f4f7f9; /* Matches body background */
+}
+
+/* Section Headings */
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h2 {
+    font-size: 36px;
+    color: #0B2545;
+    margin-bottom: 10px;
+}
+
+.section-header p {
+    color: #4A5568;
+    font-size: 18px;
+}
+
+/* CSS Grid for the Cards */
+.hotel-grid {
+    display: grid;
+    /* This automatically creates columns that are at least 300px wide, and expands to fill space */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Individual Hotel Card Styling */
+.hotel-card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Soft shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect on the whole card */
+.hotel-card:hover {
+    transform: translateY(-8px); /* Lifts the card up */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12); /* Deepens the shadow */
+}
+
+/* Image Container */
+.card-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden; /* Keeps the zoomed image inside the box */
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Image zooms in when you hover over the card */
+.hotel-card:hover .card-image img {
+    transform: scale(1.08); 
+}
+
+.hotel-card:hover .card-content h3{
+    color:#117A7A;
+    transform: scale(1.03);
+    transition: all 0.5s ease-in-out;
+}
+/* Price Badge */
+.price-tag {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    background: rgba(11, 37, 69, 0.85); /* Navy background */
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+/* Text Area inside the Card */
+.card-content {
+    padding: 25px;
+}
+
+.card-content h3 {
+    color: #0B2545;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+/* Star Rating */
+.rating {
+    color: #f59e0b; /* Golden yellow */
+    margin-bottom: 12px;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.card-content p {
+    color: #4A5568;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* The Book Button */
+.btn-book {
+    width: 100%;
+    padding: 12px;
+    background-color: transparent;
+    color: #159B9B;
+    border: 2px solid #159B9B;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Button fills in with color on hover */
+.btn-book:hover {
+    background-color: #159B9B;
+    color: white;
+}
+
+/* Footer Base Styles */
+.footer {
+    background-color: #0B2545; /* Dark navy blue to ground the page */
+    color: #e2e8f0;
+    padding: 70px 5% 20px; /* Generous top padding, responsive side padding */
+    margin-top: 40px;
+}
+
+/* Footer Layout Grid */
+.footer-container {
+    display: grid;
+    /* Automatically fits columns based on screen width */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-bottom: 50px;
+}
+
+/* Typography & Headings */
+.footer-col h3 {
+    font-size: 26px;
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.footer-col h4 {
+    font-size: 18px;
+    color: #ffffff;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Small teal accent line under column headers */
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    background-color: #159B9B;
+    height: 2px;
+    width: 40px;
+}
+
+.footer-col p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin-bottom: 15px;
+}
+
+/* Footer Navigation Links */
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    text-decoration: none;
+    color: #cbd5e1;
+    font-size: 15px;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block; /* Required for the transform effect below */
+}
+
+/* Hover effect: text turns teal and slides slightly right */
+.footer-col ul li a:hover {
+    color: #159B9B;
+    transform: translateX(5px); 
+}
+
+/* Newsletter Input & Button */
+.subscribe-form {
+    display: flex;
+    margin-top: 15px;
+}
+
+.subscribe-form input {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 4px 0 0 4px; /* Rounds only the left side */
+    outline: none;
+    font-family: inherit;
+}
+
+.btn-subscribe {
+    background-color: #159B9B;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 0 4px 4px 0; /* Rounds only the right side */
+    cursor: pointer;
+    font-weight: 600;
+    font-family: inherit;
+    transition: background-color 0.3s ease;
+}
+
+.btn-subscribe:hover {
+    background-color: #117A7A;
+}
+
+/* Bottom Copyright Bar */
+.footer-bottom {
+    text-align: center;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Very subtle white line */
+}
+
+.footer-bottom p {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 0;
+}
+
+/* --- BULLETPROOF NAVBAR LINKS FIX --- */
+
+/* 1. Fix all standard navbar links */
+.navbar .nav-links a {
+    text-decoration: none !important; /* Kills the underline */
+    color: #4A5568 !important; /* Forces the slate gray color */
+}
+
+/* 2. Fix the hover state */
+.navbar .nav-links a:hover {
+    color: #159B9B !important; /* Teal hover */
+}
+
+/* 3. Fix the active page highlight */
+.navbar .nav-links a.active-link {
+    color: #159B9B !important;
+    font-weight: 700 !important;
+}
+
+/* 4. Fix the Login Button specifically */
+.navbar .nav-links a.btn-login {
+    background-color: #159B9B !important;
+    color: #ffffff !important; /* Forces white text */
+    text-decoration: none !important; /* Kills the underline inside the button */
+}
+
+/* 5. Login Button Hover */
+.navbar .nav-links a.btn-login:hover {
+    background-color: #117A7A !important;
+    color: #ffffff !important;
+}
+
+/* 6. If the user is ON the login page, make the button look "active" */
+.navbar .nav-links a.btn-login.active-link {
+    background-color: #159B9B !important; /* Dark navy so white text stays visible */
+    color: #ffffff !important;
+}
+/* ================= CUSTOM CHATBOT ================= */
+.chat-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 340px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(11, 37, 69, 0.2);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 55px; /* Closed state */
+    transition: height 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid #e2e8f0;
+}
+
+.chat-widget.open {
+    height: 450px; /* Opened state */
+}
+
+.chat-header {
+    background: linear-gradient(135deg, #0B2545 0%, #159B9B 100%);
+    color: white;
+    padding: 15px 20px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.chat-body {
+    flex: 1;
+    padding: 20px;
+    background: #f8fafc;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.bot-msg, .user-msg {
+    max-width: 85%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.bot-msg {
+    background: white;
+    color: #0B2545;
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.user-msg {
+    background: #159B9B;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+    box-shadow: 0 2px 5px rgba(21, 155, 155, 0.2);
+}
+
+.chat-footer {
+    padding: 15px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 10px;
+    background: white;
+}
+
+.chat-footer input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 25px;
+    outline: none;
+    font-size: 14px;
+}
+
+.chat-footer input:focus {
+    border-color: #159B9B;
+}
+
+.chat-footer button {
+    background: #159B9B;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-footer button:hover {
+    background: #0B2545;
+    transform: scale(1.05);
+}
+
+/* --- MOBILE NAVBAR DROPDOWN --- */
+@media (max-width: 768px) {
+    
+    .menu-toggle {
+        display: block; /* Show the 3 lines on mobile */
+    }
+    
+    .navbar {
+        flex-direction: row; /* Keeps Logo and Menu button side-by-side */
+        justify-content: space-between;
+        padding: 15px 5%;
+    }
+    
+    .nav-links {
+        display: none; /* Hide the links initially */
+        flex-direction: column;
+        position: absolute;
+        top: 100%; /* Drops exactly below the white navbar */
+        left: 0;
+        width: 100%;
+        background-color: #f1f2ed;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        padding: 20px 0;
+        gap: 20px;
+        text-align: center;
+        z-index: 999;
+    }
+    
+    /* When JS adds the 'active' class, the menu appears! */
+    .nav-links.active {
+        display: flex;
+    }
+    
+    /* Make buttons stretch nicely in the mobile dropdown */
+    .nav-links li {
+        width: 100%;
+    }
+    
+    .nav-links li a.btn-login,
+    .nav-links li a.btn-logout {
+        display: inline-block;
+        width: 80%;
+    }
+}
+/* Mobile Responsiveness */
+@media (max-width: 1065px) {
+.search-bar {
+        flex-direction: column;
+        padding: 20px;
+        align-items: stretch; /* Stretches items to full width */
+    }
+    .btn-search {
+        margin-top: 10px;
+    }
+    
+    .hero-content h1 {
+        font-size: 36px;
+    }
+}

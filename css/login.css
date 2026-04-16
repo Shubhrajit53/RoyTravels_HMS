@@ -1,0 +1,171 @@
+/* --- LOGIN & REGISTRATION PAGE STYLES --- */
+
+/* Center the card vertically and horizontally */
+.auth-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 150px); /* Subtracts navbar and footer height */
+    padding: 60px 5%;
+    background-image: url('https://images.unsplash.com/photo-1542314831-c6a4d1409b11?w=1500&auto=format&fit=crop'); /* Subtle hotel background */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+/* Dark overlay for the background image */
+.auth-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(11, 37, 69, 0.7); /* Navy blue tint */
+}
+
+/* The White Card */
+.auth-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 40px;
+    position: relative;
+    z-index: 2; /* Keeps it above the dark overlay */
+    overflow: hidden;
+}
+
+/* Form Visibility Toggling */
+.auth-form {
+    display: none;
+    animation: slideIn 0.4s ease forwards;
+}
+
+.auth-form.active-form {
+    display: block;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Typography */
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-header h2 {
+    color: #0B2545;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.auth-header p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* Form Inputs */
+.auth-input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-input-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0B2545;
+    margin-bottom: 8px;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 15px;
+    color: #94a3b8;
+    font-size: 16px;
+}
+
+.input-with-icon input,
+.input-with-icon select {
+    width: 100%;
+    padding: 12px 15px 12px 45px; /* Extra padding on left for the icon */
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #0B2545;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    background-color: #f8fafc;
+}
+
+.input-with-icon input:focus,
+.input-with-icon select:focus {
+    border-color: #159B9B;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(21, 155, 155, 0.1);
+}
+
+/* Forgot Password Link */
+.forgot-pass {
+    text-align: right;
+    margin-bottom: 25px;
+}
+
+.forgot-pass a {
+    color: #159B9B;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.forgot-pass a:hover {
+    text-decoration: underline;
+}
+
+/* Main Action Button */
+.btn-auth {
+    width: 100%;
+    background-color: #159B9B;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-bottom: 20px;
+}
+
+.btn-auth:hover {
+    background-color: #117A7A;
+    transform: translateY(-2px);
+}
+
+/* Toggle Link at the bottom */
+.toggle-text {
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.toggle-text span {
+    color: #159B9B;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.toggle-text span:hover {
+    color: #0B2545;
+    text-decoration: underline;
+}
